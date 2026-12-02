@@ -1,4 +1,4 @@
-// The Falling Satellite — hand-inked orbit journey for ages 7–10.
+// The Falling Satellite — hand-inked orbit journey for ages 7 to 10.
 // Two honest models: fall.js integrates gravity for the throws; orbit.js
 // provides exact circular cases for the satellite scenes. No auto-advance:
 // every animation is learner-started, with step buttons as static equivalents.
@@ -66,6 +66,9 @@ function fit() {
   positionCue(zoneState(STEPS[journey.step]));
 }
 new ResizeObserver(fit).observe(sceneCanvas.parentElement);
+/* peek-port art-scale (option C, desk-gated): retune per-scene draw caps so figures claim
+   ~70-80% of the plate on desktop. Phone and band draw paths are byte-identical. */
+const ART_DESK = () => matchMedia('(min-width: 761px) and (min-height: 500px)').matches;
 
 /* the one cue arrow: points at the single active zone, then disappears */
 function positionCue() { $('cue').hidden = true; }
@@ -139,7 +142,7 @@ const fmtKm = (m) => `${Math.round(m / 1000).toLocaleString('en-IN')} km`;
 const ELEV = 0.35; // viewing elevation for 3D orbit scenes
 const project = (p, k, cx, cy) => [cx + p[0] * k, cy - (p[2] * Math.cos(ELEV) + p[1] * Math.sin(ELEV)) * k];
 
-const LAUNCH_ALT = 400000; // a pretend 400 km mountain, above the air
+const LAUNCH_ALT = 400000; // a 400 km tall mountain, above the air
 const THROWS = {
   gentle: { speed: 1500, label: 'Gentle' },
   strong: { speed: 4500, label: 'Strong' },
@@ -147,42 +150,34 @@ const THROWS = {
 };
 
 const STEPS = [
-  { id: 'cover', title: 'The Falling Satellite',
-    copy: 'Maps, weather warnings, TV from far away - they all ride on satellites flying overhead. Nothing holds a satellite up. So why doesn’t it fall down? Start with a ball and find out.',
+  { id: 'cover', title: 'Why doesn’t a satellite fall down?',
+    copy: 'Maps, weather warnings and TV from far away all ride on satellites flying overhead. Nothing holds a satellite up. So why doesn’t it fall down? Start with a ball and find out.',
     scene: 'cover' },
-  { id: 'drop', title: 'Everything falls',
-    copy: 'Hold a ball high, then tap Drop. Down it comes. Everything falls — even high up where satellites fly.',
-    more: 'Earth’s pull reaches far beyond the sky. The Moon is falling toward Earth too. It stays up the same way a satellite does — by moving sideways while it falls.',
+  { id: 'drop', title: 'If everything falls, how does anything stay up?',
+    copy: 'Hold a ball high, then tap Drop. Down it comes. Everything falls, even high up where satellites fly.',
     question: 'drop', scene: 'drop' },
-  { id: 'throw', title: 'Throw it sideways',
+  { id: 'throw', title: 'What if you throw it sideways?',
     copy: 'Throw sideways instead. The ball still falls the whole time, but it travels while falling. Try Gentle and Strong.',
-    more: 'The sideways speed and the falling are separate. Gravity keeps pulling down at the same rate no matter how fast the ball moves sideways.',
     question: 'throw', scene: 'throw', throws: ['gentle', 'strong'], need: ['gentle', 'strong'] },
-  { id: 'miss', title: 'Throw hard enough to miss the ground',
+  { id: 'miss', title: 'Can a throw miss the ground forever?',
     copy: 'Earth is round, so the ground curves away. Can a ball fall so far it never lands? Try Mightiest.',
-    more: 'Thrown at about 8 kilometres every second, the ball falls as fast as the ground curves away beneath it, so it keeps missing — that is an orbit. We are pretending there is no air to slow the ball, and no mountains in the way. Real rockets first climb above the air, then turn sideways to reach orbit speed. Throw harder still — past about 11 kilometres a second — and the ball escapes Earth forever. This app keeps the three honest throws.',
     question: 'miss', scene: 'throw', throws: ['gentle', 'strong', 'mightiest'], need: ['mightiest'] },
-  { id: 'float', title: 'There IS gravity up here',
+  { id: 'float', title: 'Is there gravity up where satellites fly?',
     copy: 'Up here, Earth’s pull is nearly as strong as on the ground. Tap Show Earth’s pull. So why do astronauts float?',
-    more: 'This satellite circles close above Earth, where the pull is about nine-tenths of the pull on the ground. Astronauts float because they and their station are falling around Earth together: nothing presses them to the floor, the same way riders float in a falling lift. “Weightless” never means “no gravity”.',
     question: 'float', scene: 'orbitLow' },
-  { id: 'compare', title: 'Close is quick, far is slow',
+  { id: 'compare', title: 'Does height change how the fall goes?',
     copy: 'The near satellite circles in an hour and a half. The far one needs a whole day. Play one day and count.',
-    more: 'Farther out, Earth’s pull is weaker, so a slower sideways speed is enough to keep missing the ground. Slow and far means each circle takes longer.',
-    scene: 'compare' },
-  { id: 'spin', title: 'Meanwhile, Earth spins',
-    copy: 'Earth turns once a day. Watch the home flag — and the small panel that rides along with the spin.',
-    more: 'The panel shows the spot on the ground directly under the satellite, riding along with the spinning Earth. The near satellite sweeps over place after place, circling about 16 times while Earth spins once.',
-    scene: 'spin', ground: true },
-  { id: 'match', title: 'The orbit that keeps up',
-    copy: 'Far enough out, one circle takes exactly one day. Put one high above the equator, going Earth’s way, and watch a full day.',
-    more: 'That is a geostationary orbit, a special geosynchronous one. Geosynchronous means its period matches Earth’s spin. Geostationary is the special case: circular, above the equator, going the way Earth turns — so it stays parked over one spot. That is why TV dish antennas can point at one place in the sky.',
+    question: 'compare', scene: 'compare' },
+  { id: 'spin', title: 'What is the ground doing under the satellite?',
+    copy: 'Earth turns once a day. Watch the home flag and the small panel that moves with the spin.',
+    question: 'spin', scene: 'spin', ground: true },
+  { id: 'match', title: 'Can a satellite stay parked over one spot?',
+    copy: 'Far enough out, one circle takes exactly one day. Put one high above the middle of Earth, going Earth’s way, and watch a full day.',
     question: 'match', scene: 'match', ground: true },
-  { id: 'tilt', title: 'Same day, different path',
+  { id: 'tilt', title: 'Does every one-day orbit stay over one spot?',
     copy: 'Tilt that one-day orbit. It still circles once a day, but drifts north and south. Same day, not the same place.',
-    more: 'The loop the ground point draws over one day is what ground trackers really see from a tilted one-day satellite. A tilted one-day orbit is geosynchronous, but not geostationary.',
-    scene: 'tilt', ground: true },
-  { id: 'transfer', title: 'One last puzzle', scene: 'transfer', ground: true, transfer: true },
+    question: 'tilt', scene: 'tilt', ground: true },
+  { id: 'transfer', title: 'One last puzzle: will it stay parked?', scene: 'transfer', ground: true, transfer: true },
 ];
 
 /* One stable control. The scene never advances the lesson. */
@@ -211,14 +206,14 @@ const STEP_SIZES = { orbitLow: [60, 600], compare: [900, 3600], spin: [900, 3600
 
 /* ---------- one-control journey ---------- */
 const LESSON = {
-  drop: { actions: ['Drop the ball'], before: ['You let go of a ball. Where will it go?'], results: ['It fell straight down. Something pulled it toward the ground.'] },
-  throw: { actions: ['Throw gently', 'Throw harder'], before: ['What changes when the ball moves sideways?', 'Same ball. Same height. More sideways speed.'], results: ['A sideways throw still falls. Now compare a stronger throw.', 'The stronger throw travels farther, but still falls.'] },
-  miss: { actions: ['Try an orbital throw'], before: ['The ground curves away. What if the ball moves sideways fast enough?'], results: ['The ball keeps falling. The round ground curves away just as fast.'] },
-  float: { actions: ["Reveal Earth's pull"], before: ['The station is high above the ground. Has gravity disappeared?'], results: ['Earth still pulls the station inward. Everything inside falls with it.'] },
-  compare: { actions: ['Compare one day'], before: ['A near satellite and a far satellite. Which takes longer to circle?'], results: ['The near satellite circles about sixteen times while the far one circles once.'] },
-  spin: { actions: ['Turn Earth one day'], before: ['Earth turns too. Follow the blue home flag.'], results: ['Earth spins once. The near satellite passes many different places.'] },
-  match: { actions: ['Match one day'], before: ['Give the far satellite one circle per Earth spin, above the equator.'], results: ['One circle. One spin. Same direction. The satellite stays over home.'] },
-  tilt: { actions: ['Tilt the orbit'], before: ['Keep the one-day time, but tilt the orbit. What changes?'], results: ['The ground trace wanders north and south. A one-day orbit alone is not enough.'] },
+  drop: { actions: ['Drop the ball'], before: ['You let go of a ball. Where will it go?'], results: ['It fell straight down. Something pulled it toward the ground. Earth’s pull reaches far beyond the sky: the Moon is falling toward Earth too. It stays up the same way a satellite does, by moving sideways while it falls.'] },
+  throw: { actions: ['Throw gently', 'Throw harder'], before: ['What changes when the ball moves sideways?', 'Same ball. Same height. More sideways speed.'], results: ['A sideways throw still falls. Now compare a stronger throw.', 'The stronger throw travels farther, but still falls. The sideways speed and the falling are separate: gravity pulls down at the same rate however fast the ball moves sideways.'] },
+  miss: { actions: ['Try an orbital throw'], before: ['The ground curves away. What if the ball moves sideways fast enough?'], results: ['The ball keeps falling. The round ground curves away just as fast. At about 8 kilometres every second the ball falls as fast as the ground curves away, so it keeps missing. That is an orbit. This model leaves out air and mountains. Past about 11 kilometres a second, the ball escapes Earth.'] },
+  float: { actions: ["Reveal Earth's pull"], before: ['The station is high above the ground. Has gravity disappeared?'], results: ['Earth still pulls the station inward. Down here the pull is about nine-tenths of the pull on the ground. Astronauts float because they and their station fall around Earth together, so nothing presses them to the floor. “Weightless” never means “no gravity”.'] },
+  compare: { actions: ['Compare one day'], before: ['A near satellite and a far satellite. Which takes longer to circle?'], results: ['The near satellite circles about sixteen times while the far one circles once. Farther out, Earth’s pull is weaker, so a slower sideways speed is enough to keep missing the ground. Slow and far means each circle takes longer.'] },
+  spin: { actions: ['Turn Earth one day'], before: ['Earth turns too. Follow the blue home flag.'], results: ['Earth spins once. The near satellite passes many different places. The small panel shows the spot on the ground directly under the satellite, moving with the spinning Earth.'] },
+  match: { actions: ['Match one day'], before: ['Give the far satellite one circle per Earth spin, above the middle of Earth.'], results: ['One circle. One spin. Same direction. The satellite stays over home. This is a geostationary orbit: circular, above the middle of Earth, going the way Earth turns. That is why TV dish antennas can point at one place in the sky.'] },
+  tilt: { actions: ['Tilt the orbit'], before: ['Keep the one-day time, but tilt the orbit. What changes?'], results: ['The path on the ground wanders north and south. A one-day orbit alone is not enough. A tilted one-day orbit is geosynchronous, but not geostationary. Ground trackers really do see this loop.'] },
 };
 function remember() {
   history.push({ journey: structuredClone(journey), flow: structuredClone(flow), scene: structuredClone(scene) });
@@ -240,6 +235,20 @@ function resultOf(st) {
   if (st.transfer) return transfer.why[flow.choice];
   return LESSON[st.id]?.results[flow.action] || '';
 }
+function fitQuestion() {
+  const b = document.body;
+  b.classList.remove('nostage');
+  if (!b.classList.contains('question-moment')) return;
+  const last = $('answers').lastElementChild;
+  const g = $('guide-content'), ctl = $('journey-controls').getBoundingClientRect();
+  const stageH = $('model-stage').getBoundingClientRect().height;
+  const phone = matchMedia('(max-width: 760px) and (min-height: 451px)').matches;
+  const land = matchMedia('(orientation: landscape) and (max-height: 450px)').matches;
+  const overflow = (last && last.getBoundingClientRect().bottom > ctl.top + 0.5) || g.scrollHeight > g.clientHeight + 1 || ctl.bottom > innerHeight + 0.5;
+  if (phone && (overflow || stageH < 93)) b.classList.add('nostage');
+  if (stageDirty || b.classList.contains('nostage') === false) { try { draw(); } catch (e) {} }
+}
+window.addEventListener('resize', () => requestAnimationFrame(fitQuestion));
 function renderGuide() {
   const st = STEPS[journey.step], phase = flow.phase, config = LESSON[st.id];
   const q = questionFor(st);
@@ -249,18 +258,19 @@ function renderGuide() {
   document.body.classList.toggle('question-moment', reading);
   document.body.classList.remove('peek-scene');
   $('peek').hidden = true;
-  $('step-title').textContent = question ? (st.transfer ? 'One more orbit' : st.title)
-    : phase === 'teachback' ? 'Make it yours'
+  $('step-title').textContent = question ? st.title
+    : phase === 'teachback' ? 'Say why it stays up'
     : phase === 'explain' ? 'Always falling. Always missing.'
     : phase === 'done' ? 'A new way to see the sky' : st.title;
   let copy = phase === 'cover' ? 'Toss a ball. It comes down. A satellite is falling too. So why does it never reach the ground?'
     : question ? q.title
     : phase === 'feedback' ? (st.transfer ? transfer.why[flow.choice] : q.why[flow.choice])
-    : phase === 'teachback' ? 'A friend asks: “Why doesn’t a satellite fall down?” Explain it in your own words.'
-    : phase === 'explain' ? 'It IS falling. It moves sideways so fast that the ground curves away beneath it. An orbit is a fall that keeps missing.'
+    : phase === 'teachback' ? 'Tell a friend in your own words: why doesn’t a satellite fall down?'
+    : phase === 'explain' ? 'One good way to say it: it IS falling, the whole time. But it moves sideways so fast that the ground curves away beneath it, so it keeps missing. And the special far satellites fall in time with Earth’s spin, so they hang over one spot.'
     : phase === 'done' ? 'You followed a ball all the way to an orbit. Look up. Every satellite is doing the same thing.'
     : phase === 'result' ? resultOf(st) : config?.before[flow.action] || '';
-  if (st.transfer && question) copy = 'A new satellite takes one day per orbit, but its path is tilted. Will it stay over the same spot?';
+  if (st.transfer && question) copy = 'A new case: a satellite also takes one day per circle, but its path is tilted, not flat above the middle of Earth. Does it stay over one spot?';
+  if (st.transfer && phase === 'running') copy = 'Watch one full day with the tilted orbit. Does the satellite stay over one spot on the ground?';
   $('step-copy').textContent = copy;
   $('feedback').textContent = '';
   const box = $('answers'); box.replaceChildren();
@@ -290,10 +300,10 @@ function renderGuide() {
   } else { box.removeAttribute('role'); box.removeAttribute('aria-label'); }
   const labels = {
     cover:'Start with a ball', action:config?.actions[flow.action], running:'See the result',
-    result: st.transfer ? 'Explain it back' : config && flow.action < config.actions.length - 1 ? config.actions[flow.action + 1] : q ? 'Think it through' : 'Next discovery',
+    result: st.transfer ? 'Explain it back' : config && flow.action < config.actions.length - 1 ? config.actions[flow.action + 1] : q ? 'Answer a question' : 'Next discovery',
     question: flow.choice === null ? 'Choose an answer' : 'Check my answer',
     feedback: st.transfer ? 'Test that prediction' : 'Next discovery',
-    teachback:'See one explanation', explain:'Finish the journey', done:'Back to the map',
+    teachback:'See the reason', explain:'Finish the journey', done:'Back to the map',
   };
   const next = $('next'); next.hidden = false; next.disabled = false;
   const unavailable=phase==='question'&&flow.choice===null;next.classList.toggle('not-ready',unavailable);next.inert=unavailable;next.setAttribute('aria-hidden',String(unavailable));
@@ -307,6 +317,7 @@ function renderGuide() {
   $('scene-dock').replaceChildren();
   const replay = $('replay'); replay.hidden = phase !== 'result';
   $('step-title').focus({preventScroll:true});
+  fitQuestion();
   if (stageDirty && !reading) fit();
   draw();
 }
@@ -480,9 +491,17 @@ function drawEarthDisk(ctx, cx, cy, r, seed, withHome, t) {
   }
   ctx.restore();
 }
+function readoutBox(ground) {
+  if (ground && SW < 272) {
+    const g = groundCanvas.getBoundingClientRect(), r = sceneCanvas.getBoundingClientRect();
+    return { max: SW - 20, y: Math.round(g.bottom - r.top) + 20 };
+  }
+  return { max: SW - (ground ? 142 : 20), y: 26 };
+}
 function drawTime(ctx, lines) {
-  ctx.save();ctx.font='600 14px system-ui, sans-serif';let y=26;
-  const max=SW - (STEPS[journey.step].ground ? 142 : 32);
+  ctx.save();ctx.font='600 14px system-ui, sans-serif';
+  const rb=readoutBox(STEPS[journey.step].ground);let y=rb.y;
+  const max=rb.max;
   for(const text of lines){
     let line='';
     for(const word of text.split(' ')){
@@ -497,7 +516,7 @@ function drawTime(ctx, lines) {
 
 function readoutBottom(lines, ground) {
   sctx.save(); sctx.font = '600 14px system-ui, sans-serif';
-  let y = 26; const max = SW - (ground ? 142 : 32);
+  const rb = readoutBox(ground); let y = rb.y; const max = rb.max;
   for (const text of lines) { let line = '';
     for (const word of text.split(' ')) {
       if (line && sctx.measureText(line + ' ' + word).width > max) { y += 19; line = word; }
@@ -543,7 +562,7 @@ function sceneLabel(st) {
 
 function drawCover() {
   const cx = SW / 2, cy = SH / 2;
-  const k = (Math.min(SW, SH) * 0.42) / (EARTH_RADIUS * 2.6);
+  const k = (Math.min(SW, SH) * 0.42) / (EARTH_RADIUS * (ART_DESK() ? 1.9 : 2.6));
   drawEarthDisk(sctx, cx, cy, EARTH_RADIUS * k, 7, false, 0);
   // one quiet schematic ring + satellite, static
   const o = circular(EARTH_RADIUS * 1.7);
@@ -561,38 +580,41 @@ function drawCover() {
 }
 
 function drawDrop() {
-  const cx = SW / 2, cy = (SH - 80) / 2;
-  // ground line + cliff
-  sctx.strokeStyle = palette.ink; sctx.lineWidth = 2.2;
-  const gy = cy + (SH - 80) * 0.26;
-  inkLine(sctx, cx - SW * 0.32, gy, cx + SW * 0.32, gy, 11, 2.2);
-  hatch(sctx, cx, gy + 30, 60, 77, 4);
-  const holdY = (SH < 260 && matchMedia('(max-width: 760px)').matches) ? Math.max(gy - SH * 0.42, 24) : gy - SH * 0.42;
+  const dsk = ART_DESK();
+  const gy = SH * (SH < 260 ? 0.68 : 0.74);                     // ground line, lower third of the stage
+  const ballR = Math.max(14, Math.min(dsk ? 52 : 34, SH * 0.1, SW * 0.08));
+  const cx = SW / 2, holdY = Math.max(ballR + 16, SH * 0.2);
+  const halfW = SW * 0.44;
+  sctx.strokeStyle = palette.ink; sctx.lineWidth = 2.6;
+  inkLine(sctx, cx - halfW, gy, cx + halfW, gy, 11, 2.6);
+  hatch(sctx, cx, gy + 18, Math.min(60, SW * 0.14), Math.min(77, SH * 0.1), 4);
+  const landY = gy - ballR;
+  // the fall path: a faint dashed guide from the held ball to the ground, always visible
+  sctx.save(); sctx.globalAlpha = scene.dropped ? 0.3 : 0.55; sctx.setLineDash([4, 9]); sctx.lineWidth = 2;
+  sctx.beginPath(); sctx.moveTo(cx, holdY + ballR + 4); sctx.lineTo(cx, landY - ballR - 2); sctx.stroke(); sctx.restore();
   let by = holdY;
   if (scene.dropped) {
-    const a = scene.anim; // 0..1
-    by = holdY + (gy - 14 - holdY) * a * a; // accelerating fall
+    const a = scene.anim;
+    by = holdY + (landY - holdY) * a * a;
     if (a < 1) {
-      // fall trail
-      sctx.save(); sctx.globalAlpha = 0.35; sctx.setLineDash([3, 7]);
+      sctx.save(); sctx.globalAlpha = 0.5; sctx.setLineDash([3, 7]); sctx.lineWidth = 2.4;
       sctx.beginPath(); sctx.moveTo(cx, holdY); sctx.lineTo(cx, by); sctx.stroke(); sctx.restore();
     }
   }
-  wash(sctx, cx, by, 11, palette.coral);
-  sctx.fillStyle = palette.coral; sctx.strokeStyle = palette.ink; sctx.lineWidth = 2;
-  sctx.beginPath(); sctx.arc(cx, by, 11, 0, 7); sctx.fill(); sctx.stroke();
+  wash(sctx, cx, by, ballR, palette.coral);
+  sctx.fillStyle = palette.coral; sctx.strokeStyle = palette.ink; sctx.lineWidth = 2.4;
+  sctx.beginPath(); sctx.arc(cx, by, ballR, 0, 7); sctx.fill(); sctx.stroke();
   if (scene.dropped && scene.anim >= 1) {
-    // landed thud marks + one calm pulse ring (skipped under reduced motion)
     if (scene.pulse < 1) {
-      const pr = 12 + scene.pulse * 22;
+      const pr = ballR * 0.9 + scene.pulse * ballR * 1.6;
       sctx.save(); sctx.globalAlpha = (1 - scene.pulse) * 0.45;
       sctx.strokeStyle = palette.ink; sctx.lineWidth = 2 * (1 - scene.pulse) + 0.5;
-      sctx.beginPath(); sctx.arc(cx, gy - 14, pr, 0, 7); sctx.stroke(); sctx.restore();
+      sctx.beginPath(); sctx.arc(cx, landY, pr, 0, 7); sctx.stroke(); sctx.restore();
     }
-    inkLine(sctx, cx - 20, gy - 2, cx - 30, gy - 12, 21, 0.6);
-    inkLine(sctx, cx + 20, gy - 2, cx + 30, gy - 12, 22, 0.6);
+    const m = ballR * 0.9;
+    inkLine(sctx, cx - ballR - 6, gy - 2, cx - ballR - 6 - m, gy - 2 - m * 0.6, 21, 0.6);
+    inkLine(sctx, cx + ballR + 6, gy - 2, cx + ballR + 6 + m, gy - 2 - m * 0.6, 22, 0.6);
   }
-
 }
 
 function dockH() { const d = $('scene-dock'); return d ? d.offsetHeight + 12 : 0; }
@@ -611,8 +633,8 @@ function drawThrow() {
   if (!run) return;
   // reveal path up to idx, older ink fading like a pencil line
   const upto = Math.min(scene.idx, run.samples.length - 1);
-  sctx.strokeStyle = palette.ink; sctx.lineWidth = 2;
-  [0.15, 0.35, 0.85].forEach((alpha, pi) => {
+  sctx.strokeStyle = palette.ink; sctx.lineWidth = ART_DESK() ? 4 : 3;
+  [0.3, 0.5, 0.95].forEach((alpha, pi) => {
     const a0 = Math.floor((upto * pi) / 3), a1 = Math.max(a0 + 1, Math.floor((upto * (pi + 1)) / 3));
     sctx.globalAlpha = alpha;
     sctx.beginPath();
@@ -677,6 +699,7 @@ function drawOrbitSet(st) {
     if (sid === 'compare') {
       const nLow = Math.floor((scene.t + 0.001) / CASES.low.period);
       const nFar = Math.floor((scene.t + 0.001) / CASES.stationary.period);
+      if (SW < 272) return [`Time: ${fmtDur(scene.t)}`, `Near: ${nLow} circles`, `Far: ${nFar} circle${nFar === 1 ? '' : 's'}`];
       if (shortPhone) return [
         `Time: ${fmtDur(scene.t)}`,
         `Near: ${nLow} (${fmtDur(CASES.low.period)} each)  Far: ${nFar} (${fmtDur(CASES.stationary.period)} each)`,
@@ -884,9 +907,6 @@ function enterScene() {
 
 /* ---------- about dialog ---------- */
 $('about-open').addEventListener('click', () => {
-  const more = STEPS[journey.step].more;
-  $('about-step').hidden = !more;
-  if (more) $('about-step-more').textContent = more;
   $('about').showModal();
 });
 $('about-close').addEventListener('click', () => $('about').close());
@@ -936,3 +956,14 @@ renderGuide();
 fit();
 
 
+
+/* Arrow keys step the journey from anywhere except inside the answer list, dialogs and text fields. */
+document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || e.repeat || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  const t = e.target;
+  if (t && t.closest && (t.closest('#answers') || t.closest('dialog') || t.closest('button, a') || /^(input|textarea|select)$/i.test(t.tagName))) return;
+  if (document.querySelector('dialog[open]')) return;
+  if (flow.phase === 'done' && e.key === 'ArrowRight') return;
+  const b = $(e.key === 'ArrowRight' ? 'next' : 'back');
+  if (b && !b.hidden && !b.disabled && b.getClientRects().length) { e.preventDefault(); b.click(); }
+});

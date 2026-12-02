@@ -42,7 +42,7 @@ export const questions = {
     ],
   },
   match: {
-    title: 'One special orbit takes exactly one day, the same time as one Earth spin. If it goes the same way Earth turns, high above the equator, what happens?',
+    title: 'One orbit takes exactly one day, like one Earth spin. It goes Earth’s way, high above the middle of Earth. What happens?',
     choices: ['It stays above the same spot all day and night.', 'It zooms ahead of the ground.', 'It falls down when night comes.'],
     answer: 0,
     why: [
@@ -51,10 +51,40 @@ export const questions = {
       'Day and night make no difference to an orbit. It keeps falling around Earth, matching the spin.',
     ],
   },
+  compare: {
+    title: 'You watched one full day. Which satellite takes longer to circle Earth?',
+    choices: ['The far one. It needs the whole day for one circle.', 'The near one. Close means slow.', 'They take the same time.'],
+    answer: 0,
+    why: [
+      'Right. The near one circled about sixteen times while the far one circled once.',
+      'The near one is quicker. Count the circles: about sixteen for near, one for far.',
+      'Count the circles in the day: about sixteen near, one far. Farther out takes longer.',
+    ],
+  },
+  spin: {
+    title: 'Earth spun once. How many times did the near satellite circle in that day?',
+    choices: ['About sixteen times.', 'Once, the same as Earth.', 'It stayed over the same place.'],
+    answer: 0,
+    why: [
+      'Yes. One Earth spin holds about sixteen near-satellite circles.',
+      'Earth spun once, but the satellite kept circling: about sixteen times in the day.',
+      'The home flag kept passing new places. The satellite did not stay over one spot.',
+    ],
+  },
+  tilt: {
+    title: 'The tilted orbit still takes one day. Does it stay over one spot?',
+    choices: ['No. It drifts north and south over the day.', 'Yes. One day always means one spot.', 'It falls out of the sky.'],
+    answer: 0,
+    why: [
+      'Right. Same one-day time, but the tilt carries it north and south. Staying over one spot needs the flat path above the middle of Earth too.',
+      'One day is not enough by itself. The path must also sit flat above the middle of Earth, going the way Earth turns.',
+      'It keeps circling once a day. It just wanders north and south.',
+    ],
+  },
 };
 
 export const transfer = {
-  title: 'A new case: another satellite also takes exactly one day per circle, but its path is tilted instead of flat above the equator. Does it stay over one spot?',
+  title: 'A new case: another satellite also takes exactly one day per circle, but its path is tilted instead of flat above the middle of Earth. Does it stay over one spot?',
   choices: [
     'No. It drifts north and south over the day, then comes back.',
     'Yes. Any one-day orbit stays over one spot.',
@@ -62,8 +92,8 @@ export const transfer = {
   ],
   answer: 0,
   why: [
-    'Exactly. Same one-day period, but the tilt carries it north and south of the equator each day. Staying over one spot needs the flat, equator-hugging path too.',
-    'One day is not enough by itself. The path must also circle flat above the equator, going the way Earth turns.',
+    'Exactly. Same one-day period, but the tilt carries it north and south of the middle of Earth each day. Staying over one spot needs the flat path above the middle of Earth too.',
+    'One day is not enough by itself. The path must also circle flat above the middle of Earth, going the way Earth turns.',
     'Tilted orbits do not fall. They keep circling. They just cannot stay parked over one spot.',
   ],
 };
